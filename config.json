@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "As-of Timeline",
+    "title": [
+      "当时真的能看到这条消息吗？",
+      "What was actually known at that moment?"
+    ],
+    "lead": [
+      "拖动比赛时钟，观察迟到消息、比分修正和撤回。每一步只采用当时已经收到的信息。",
+      "Replay late arrivals, score corrections and withdrawals against a match clock. Only records received by that instant enter the snapshot."
+    ],
+    "hint": [
+      "occurred 是事件发生时间，seen 是首次获知时间。两者必须带时区。以接收时间决定可见性，同一话题的最新到达版本覆盖早期版本。",
+      "Provide zoned occurred and seen timestamps. Latest arrival per topic wins. A null text retracts a message. The source file still contains future events."
+    ],
+    "slug": "as-of-timeline"
+  },
+  "labels": [
+    [
+      "修正前",
+      "Before"
+    ],
+    [
+      "裁判确认",
+      "Correction"
+    ],
+    [
+      "撤回后",
+      "Retraction"
+    ]
+  ]
+}

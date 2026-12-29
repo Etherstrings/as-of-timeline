@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analyze} from './analyze.mjs';
+const sample=(i=1)=>JSON.parse(fs.readFileSync(new URL('./examples/'+i+'.json',import.meta.url)));
+test('no future records',()=>{const r=analyze(sample());assert.equal(r.history.length,1);assert(!JSON.stringify(r).includes('requested'))});
+test('as-of correction',()=>assert.equal(analyze(sample(2)).visible[0].id,'3'));
+test('withdrawal',()=>assert.equal(analyze(sample(3)).visible.find(e=>e.topic==='status'),undefined));
+test('equivalent offsets',()=>{const d=sample();assert.deepEqual(analyze(d),analyze({...d,at:'2026-06-01T02:02:00Z'}))});
+test('no timezone',()=>assert.throws(()=>analyze({...sample(),at:'2026-06-01T02:02:00'})));
+test('reject negative lag',()=>{const d=sample();d.events[0].seen='2025-06-01T02:02:00Z';assert.throws(()=>analyze(d))});
+test('unsorted arrival',()=>{let d=sample(2);assert.deepEqual(analyze(d),analyze({...d,events:d.events.reverse()}))});
